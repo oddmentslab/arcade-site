@@ -1,0 +1,281 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f9f5ff;
+  background: #100e17;
+  --lime: #d8fc76;
+  --muted: #c5b9d0;
+  --line: #393044;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 55% 8%, #23142e 0, transparent 62%);
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 5px;
+}
+
+.shell {
+  width: min(100% - clamp(2rem, 9vw, 8rem), 86rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  min-height: 5rem;
+}
+
+.site-header::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, var(--line) 75%, transparent);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  font: 750 .825rem/1 var(--mono);
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+
+.spark {
+  width: 1.4rem;
+  aspect-ratio: 1;
+  background: var(--lime);
+  clip-path: polygon(42% 0, 58% 0, 58% 26%, 74% 26%, 74% 42%, 100% 42%, 100% 58%, 74% 58%, 74% 74%, 58% 74%, 58% 100%, 42% 100%, 42% 74%, 26% 74%, 26% 58%, 0 58%, 0 42%, 26% 42%, 26% 26%, 42% 26%);
+}
+
+.marquee {
+  min-height: clamp(24rem, 33vw, 33rem);
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2rem, 5.6vw, 5rem);
+  border: 1px solid #5a3d68;
+  border-radius: 1.125rem;
+  background: #20102a url("./arcade-art/marquee.webp") center 48% / cover no-repeat;
+}
+
+.marquee::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #150c1eef 0%, #190d22a0 35%, transparent 66%);
+}
+
+.marquee h1 {
+  margin: 0;
+  font-family: "Arial Black", system-ui, sans-serif;
+  font-size: clamp(3.9rem, 9.25vw, 9rem);
+  font-weight: 950;
+  line-height: .94;
+  letter-spacing: -.08em;
+  text-transform: uppercase;
+  text-shadow: .035em .046em #a87cbd60;
+}
+
+.marquee p {
+  margin: 1.2rem 0 1.7rem;
+  color: #ede0f4;
+  font-size: clamp(1rem, 1.65vw, 1.3rem);
+}
+
+.browse {
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: .7rem 1rem;
+  border-radius: .45rem;
+  color: #1b220d;
+  background: var(--lime);
+  font: 750 .8rem/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.browse:hover { background: #edffbb; }
+
+.arrow {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background: linear-gradient(currentColor, currentColor) center / .84rem 2px no-repeat;
+}
+
+.arrow::after {
+  content: "";
+  position: absolute;
+  top: .24rem;
+  right: .12rem;
+  width: .52rem;
+  height: .52rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.arrow--down { transform: rotate(90deg); }
+
+.library { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2.5rem, 6vw, 5.5rem); }
+
+.library-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.library-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.library h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  scroll-margin-top: 1.25rem;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #1b1624;
+  transition: transform .18s ease, border-color .18s ease;
+}
+
+.game--zombie { --card-accent: #edbb7d; }
+.game--pizza { --card-accent: #ffb19a; }
+.game--gorge { --card-accent: #9ce4d1; }
+.game--ember { --card-accent: #c5b1fd; }
+
+.game-art {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #251c31;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .24s ease;
+}
+
+.game-info {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  min-height: 6rem;
+  padding: .8rem .95rem;
+}
+
+.game-info p {
+  margin: 0 0 .45rem;
+  color: var(--card-accent, var(--muted));
+  font: 700 .68rem/1.2 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.game h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.game-launch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--card-accent, var(--lime));
+  background: #100e17;
+}
+
+.game:focus-visible { border-color: var(--lime); }
+
+@media (hover: hover) {
+  .game:hover { border-color: var(--card-accent, var(--lime)); transform: translateY(-3px); }
+  .game:hover img { transform: scale(1.035); }
+  .game:hover .game-launch { background: var(--card-accent, var(--lime)); color: #100e17; }
+}
+
+@media (max-width: 68rem) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 44rem) {
+  .site-header { min-height: 3.75rem; }
+
+  .marquee {
+    align-items: end;
+    min-height: clamp(22rem, 108vw, 28rem);
+    padding: clamp(1.15rem, 5vw, 2rem);
+    background-position: 77% 46%;
+  }
+
+  .marquee::before {
+    background: linear-gradient(0deg, #150c1e 1%, #190d22eb 23%, #190d2270 54%, transparent 80%);
+  }
+
+  .marquee p { margin: .75rem 0 1rem; }
+}
+
+@media (max-width: 35rem) {
+  .game-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 24rem) {
+  .marquee h1 { font-size: clamp(2.9rem, 15vw, 3.75rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game, .game-art img { transition: none; }
+}

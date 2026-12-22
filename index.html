@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e17">
+  <meta name="description" content="Play Zombie Cats and Gammons in your browser.">
+  <title>Arcade · Game library</title>
+  <link rel="preload" href="./arcade-art/marquee.webp" as="image">
+  <link rel="stylesheet" href="./arcade.css">
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="wordmark" href="./" aria-label="Arcade home">
+      <span class="spark" aria-hidden="true"></span>
+      Arcade
+    </a>
+  </header>
+
+  <main class="shell">
+    <section class="marquee" aria-labelledby="arcade-title">
+      <div class="marquee-copy">
+        <h1 id="arcade-title">Arcade</h1>
+        <p>Original games. Play in your browser.</p>
+        <a class="browse" href="#games">Browse games <span class="arrow arrow--down" aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="games">
+      <div class="library-heading">
+        <h2 id="games">Game library</h2>
+      </div>
+      <ul class="game-grid">
+        <li>
+          <a class="game game--zombie" href="./Crawler/index.html" aria-labelledby="zombie-title" aria-describedby="zombie-genre">
+            <span class="game-art">
+              <img src="./Crawler/Concept/Zombie-Cats-and-Gammons.webp" width="1672" height="941" alt="">
+            </span>
+            <div class="game-info">
+              <div>
+                <p id="zombie-genre">Dungeon crawler</p>
+                <h3 id="zombie-title">Zombie Cats &amp; Gammons</h3>
+              </div>
+              <span class="game-launch" aria-hidden="true"><span class="arrow"></span></span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
